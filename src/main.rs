@@ -30,7 +30,7 @@ fn main() {
     match puzzle_day {
         1 => println!("Day 1 Puzzle Result: {}", day1(puzzle_num, lines.unwrap())),
         2 => println!("Day 2 Puzzle Result: {}", day2(puzzle_num, lines.unwrap(), String::from("roygbv"))),
-        3 => println!("Day 1 Puzzle Result: {}", day3(puzzle_num, lines.unwrap())),
+        3 => println!("Day 3 Puzzle Result: {}", day3(puzzle_num, lines.unwrap())),
         _ => println!("Unexpected Day {puzzle_day}"),
     }
 }
