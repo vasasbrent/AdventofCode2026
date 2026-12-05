@@ -6,6 +6,7 @@ use std::fs::File;
 use crate::puzzles::day1::day1;
 use crate::puzzles::day2::day2;
 use crate::puzzles::day3::day3;
+use crate::puzzles::day4::day4;
 
 pub mod puzzles;
 
@@ -31,6 +32,7 @@ fn main() {
         1 => println!("Day 1 Puzzle Result: {}", day1(puzzle_num, lines.unwrap())),
         2 => println!("Day 2 Puzzle Result: {}", day2(puzzle_num, lines.unwrap(), String::from("roygbv"))),
         3 => println!("Day 3 Puzzle Result: {}", day3(puzzle_num, lines.unwrap())),
+        4 => println!("Day 4 Puzzle Result: {}", day4(puzzle_num, lines.unwrap())),
         _ => println!("Unexpected Day {puzzle_day}"),
     }
 }
