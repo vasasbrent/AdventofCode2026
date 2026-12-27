@@ -3,12 +3,14 @@ use std::env;
 use std::io::{self, BufRead};
 use std::path::Path;
 use std::fs::File;
+
 use crate::puzzles::day1::day1;
 use crate::puzzles::day2::day2;
 use crate::puzzles::day3::day3;
 use crate::puzzles::day4::day4;
 use crate::puzzles::day5::day5;
 use crate::puzzles::day6::day6;
+use crate::puzzles::day7::day7;
 
 pub mod puzzles;
 
@@ -37,6 +39,7 @@ fn main() {
         4 => println!("Day 4 Puzzle Result: {}", day4(puzzle_num, lines.unwrap())),
         5 => println!("Day 5 Puzzle Result: {}", day5(puzzle_num, lines.unwrap())),
         6 => println!("Day 6 Puzzle Result: {}", day6(puzzle_num, lines.unwrap())),
+        7 => println!("Day 7 Puzzle Result: {}", day7(puzzle_num, lines.unwrap())),
         _ => println!("Unexpected Day {puzzle_day}"),
     }
 }
