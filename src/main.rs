@@ -22,7 +22,7 @@ fn main() {
         return;
     }
 
-    let lines = read_lines(format!("input_day{puzzle_day}.txt"));
+    let lines = read_lines(format!("inputs/input_day{puzzle_day}.txt"));
 
     if lines.is_err() {
         println!("Could not read file!");
