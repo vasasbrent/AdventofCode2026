@@ -52,11 +52,13 @@ fn parse_input(input: Lines<BufReader<File>>, shovel_map: &mut HashMap<String, M
         // Route different types of lines to dedicated helper functions
         if line.contains(BETWEEN_KEY) {
             // do between
+            add_between(line, shovel_map);
         } else if line.contains(AT_KEY) {
             // do absolute
             add_absolute(line, shovel_map);
         } else if line.contains(RELATIVE_KEY) {
             // do relative
+            add_relative(line, shovel_map);
         } else {
             panic!("ERROR: Line without known type encountered, exiting");
         }
@@ -75,7 +77,6 @@ fn add_absolute(line: String, shovel_map: &mut HashMap<String, MapNode>) {
 
     let mut second_split = dut.split(',');
 
-    //println!("Found {} with absolute position ({},{})", id, second_split.next().unwrap(), second_split.next().unwrap());
     shovel_map.insert(id.to_string(),
         MapNode {
             state: (AT),
@@ -89,9 +90,63 @@ fn add_absolute(line: String, shovel_map: &mut HashMap<String, MapNode>) {
 }
 
 fn add_between(line: String, shovel_map: &mut HashMap<String, MapNode>) {
+    let mut first_split = line.split(' ');
+    let id: &str = first_split.next().unwrap();
 
+    let mut between_nodes: Vec<String> = vec![];
+    for item in first_split.by_ref() {
+        if is_node_id(item) {
+            between_nodes.push(item.to_string());
+        }
+    }
+
+    shovel_map.insert(id.to_string(),
+        MapNode {
+            state: (BETWEEN),
+            abs_pos: (Coord { x: (0), y: (0) }),
+            rel_pos: (Coord { x: (0), y: (0) }),
+            node1: (between_nodes.pop().unwrap()),
+            node2: (between_nodes.pop().unwrap()),
+        }
+    );
+}
+
+fn is_node_id(item: &str) -> bool {
+    for c in item.chars() {
+        if !c.is_ascii_uppercase() {
+            return false;
+        }
+    }
+
+    true
 }
 
 fn add_relative(line: String, shovel_map: &mut HashMap<String, MapNode>) {
+    let mut first_split = line.split(' ');
+    let id: &str = first_split.next().unwrap();
 
+    let mut dut: &str = "";
+    loop {
+        if dut.contains(',') { break }
+        dut = first_split.next().unwrap();
+    }
+
+    let mut second_split = dut.split(',');
+
+    dut = first_split.next().unwrap();
+    loop {
+        if !dut.contains("from") { break }
+        dut = first_split.next().unwrap();
+    }
+
+    shovel_map.insert(id.to_string(),
+        MapNode {
+            state: (RELATIVE),
+            abs_pos: (Coord { x: (0), y: (0) }),
+            rel_pos: (Coord { x: (second_split.next().unwrap().parse().unwrap()),
+                              y: (second_split.next().unwrap().parse().unwrap()) }),
+            node1: (dut.to_string()),
+            node2: ("".to_string()),
+        }
+    );
 }
