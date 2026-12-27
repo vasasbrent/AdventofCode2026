@@ -1,8 +1,7 @@
-use core::num;
 use std::fs::File;
 use std::io::BufReader;
 use std::io::Lines;
-use std::process::id;
+use colored::Colorize;
 
 #[derive(Debug, Clone)]
 struct GridItem {
@@ -54,6 +53,15 @@ pub fn day6(puzzle_num: u8, input: Lines<BufReader<File>>) -> u32 {
         return grid_list[grid_list.len() / 2].id;
     }
 
+    for (idx, item) in grid_list.iter().enumerate() {
+        if (item.id >= 1 && item.id <= 3) || item.id == 2026 {
+            print!("{:>4} ", item.id.to_string().black().on_white());
+        } else {
+            print!("{:04} ", item.id);
+        }
+
+        if ((idx + 1) % grid_size) == 0 { println!("") }
+    }
     // Part 2 is some sort of translation with IDs 1, 2, and 3 in our arranged grid.
     // Need to understand before executing.
 
