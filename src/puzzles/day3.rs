@@ -48,8 +48,8 @@ pub fn day3(puzzle_num: u8, input: Lines<BufReader<File>>) -> usize {
             let bot_rght: Position = get_bottom_corner(&anch_pos, &curs_pos, BOT_RGHT_IDX);
 
             // Do not test squares not encapsulated by the forest
-            if bot_left.row >= forest.height {
-                break;
+            if bot_rght.row >= forest.height || bot_left.col < 0{
+                continue;
             }
             // TODO: Optimization for puzzle_num == 2
 
