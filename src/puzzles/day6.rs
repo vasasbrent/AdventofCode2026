@@ -31,15 +31,8 @@ impl GridItem {
     }
 }
 
-pub fn day6(puzzle_num: u8, input: Lines<BufReader<File>>) -> usize {
-    // digest list of connections one line at a time
-    // populate "backlinks" as we go
-    // Once done, corners will have two connections
-    // Start from one and build out the grid
-    if puzzle_num == 1 {
-        // do nothing until part two started
-    }
-
+pub fn day6(puzzle_num: u8, input: Lines<BufReader<File>>) -> u32 {
+    // Parse puzzle input into our internal data structure (a vector of IDs with a neighbor ID list)
     let grid_list: &mut Vec<GridItem> = &mut vec![];
     for line in input.map_while(Result::ok) {
         if line == "" {
@@ -49,18 +42,26 @@ pub fn day6(puzzle_num: u8, input: Lines<BufReader<File>>) -> usize {
         grid_list.push(parse_line(line));
     }
 
+    // Given information is incomplete, populate entire grid based on given information
     populate_backlinks(grid_list);
     let grid_size: usize = usize::isqrt(grid_list.len());
 
-    generate_grid(grid_list, grid_size);
+    // Sort out the coortinates of each grid item in our arbitrary coordinate system
+    calculate_coordinates(grid_list, grid_size);
+
+    if puzzle_num == 1 {
+        // Puzzle 1 calls for the ID of the "light" in the very middle of the "grid"
+        return grid_list[grid_list.len() / 2].id;
+    }
+
+    // Part 2 is some sort of translation with IDs 1, 2, and 3 in our arranged grid.
+    // Need to understand before executing.
 
     42
 }
 
-fn generate_grid(grid_list: &mut Vec<GridItem>, grid_size: usize) {
-    // all rows will have one GridItem with N neighbors, a series of GridItems with N+1 neighbors, then a final Item with N neighbors
-
-    // find a corner, that bad boy is (0,0), record the number of neighbors
+fn calculate_coordinates(grid_list: &mut Vec<GridItem>, grid_size: usize) {
+    // find a corner, that bad boy is (0,0)
     let mut curr_index = 0;
     for idx in 0..grid_list.len() {
         if grid_list[idx].is_corner() {
@@ -69,39 +70,37 @@ fn generate_grid(grid_list: &mut Vec<GridItem>, grid_size: usize) {
         }
     }
 
-    //curr_index = grid_list.iter().position(|i| grid_list[origin_index].neighbor_ids[0] == i.id).unwrap();
+
     for row in 0..grid_size {
-        let row_start_index: usize = curr_index;
-        //dbg!(row_start_index);
+        let row_start_index: usize = curr_index; // record row start for when we need to proceed to the next
         for col in 0..grid_size {
+            // We've now placed and accounted for the Item at curr_index
             grid_list[curr_index].row = row;
             grid_list[curr_index].col = col;
             grid_list[curr_index].placed = true;
 
-            if grid_list[curr_index].id == 2026 ||
-                grid_list[curr_index].id == 1 ||
-                grid_list[curr_index].id == 2 ||
-                grid_list[curr_index].id == 3 {
-                dbg!(&grid_list[curr_index]);
-            }
-
-            let curr_keep = curr_index;
+            let curr_keep = curr_index; // Needed for the
             for neigh_idx in 0..grid_list[curr_index].neighbor_ids.len() {
                 let test_index = grid_list.iter().position(|i| grid_list[curr_keep].neighbor_ids[neigh_idx] == i.id).unwrap();
+
                 if grid_list[test_index].placed {
                     continue;
                 }
 
+                // If we have two placed neighbors we've arrived
                 if num_neighbors_placed(grid_list, test_index) == 2 {
                     curr_index = test_index;
                     break;
-                } else if grid_list[test_index].is_edge() || grid_list[test_index].is_corner() {
+                }
+                else if grid_list[test_index].is_edge() || grid_list[test_index].is_corner() {
+                    // or if we've discovered an edge or a corner (TODO: this is definitely necessary but I'm not explaining it well atm)
                     curr_index = test_index;
+                    // no break because progressing to the next column has priority
                 }
             }
         }
-        // find the !placed neighbor of the row start index
-        //dbg!(row_start_index);
+
+        // start the next row with the unplaced neighbor GridItem to the previous row zeroth index
         for neigh_idx in 0..grid_list[row_start_index].neighbor_ids.len() {
             let test_index = grid_list.iter().position(|i| grid_list[row_start_index].neighbor_ids[neigh_idx] == i.id).unwrap();
             if (grid_list[test_index].is_edge() || grid_list[test_index].is_corner()) && !grid_list[test_index].placed {
@@ -113,7 +112,7 @@ fn generate_grid(grid_list: &mut Vec<GridItem>, grid_size: usize) {
 
     grid_list.sort_unstable_by_key(|item| (item.row, item.col));
 
-    dbg!(&grid_list[grid_list.len() / 2]);
+
 }
 
 fn num_neighbors_placed(grid_list: &mut Vec<GridItem>, index: usize) -> u32 {
