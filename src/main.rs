@@ -8,6 +8,7 @@ use crate::puzzles::day2::day2;
 use crate::puzzles::day3::day3;
 use crate::puzzles::day4::day4;
 use crate::puzzles::day5::day5;
+use crate::puzzles::day6::day6;
 
 pub mod puzzles;
 
@@ -35,6 +36,7 @@ fn main() {
         3 => println!("Day 3 Puzzle Result: {}", day3(puzzle_num, lines.unwrap())),
         4 => println!("Day 4 Puzzle Result: {}", day4(puzzle_num, lines.unwrap())),
         5 => println!("Day 5 Puzzle Result: {}", day5(puzzle_num, lines.unwrap())),
+        6 => println!("Day 6 Puzzle Result: {}", day6(puzzle_num, lines.unwrap())),
         _ => println!("Unexpected Day {puzzle_day}"),
     }
 }
