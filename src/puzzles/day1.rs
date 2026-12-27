@@ -28,6 +28,9 @@ pub fn day1(puzzle_num: u8, input: &str) -> u64 {
                 None    => v.push(NumCount { num: (line_val), count: (1) }),
             }
         }
+    } else {
+        println!("Could not read file!");
+        return 0;
     }
 
     // Sort by count of each number, reverse for second puzzle
