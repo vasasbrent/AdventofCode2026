@@ -33,7 +33,7 @@ pub fn day5(puzzle_num: u8, input: Lines<BufReader<File>>) -> usize {
 
     let mut possible_vals: Vec<String> = vec![];
 
-    execute_ops(&op_vec, &mut possible_vals, max_ops - 1, "0".to_string());
+    execute_ops(&op_vec, &mut possible_vals, max_ops - 1, "0".to_string(), puzzle_num);
 
     possible_vals.sort();
 
@@ -48,26 +48,22 @@ pub fn day5(puzzle_num: u8, input: Lines<BufReader<File>>) -> usize {
     final_val
 }
 
-fn execute_ops(op_vec: &Vec<Operation>, possible_vals: &mut Vec<String>, num_ops: u16, total: String) {
-    //println!("Entered execute_ops() with {} ops to go!", num_ops);
+fn execute_ops(op_vec: &Vec<Operation>, possible_vals: &mut Vec<String>, num_ops: u16, total: String, puzzle_num: u8) {
     for operation in op_vec.iter() {
         let final_val = (operation.function)(total.clone(), operation.op1, operation.op2);
 
         if final_val.len() > 4 || total == final_val {
-            //println!("{} too long or matched {}", final_val, total);
             continue;
         }
 
         if !possible_vals.contains(&final_val){
             possible_vals.push(final_val.clone());
-            //println!("{} added to list", final_val);
-        } else {
-            //println!("{} already in list", final_val);
+        } else if puzzle_num == 2 {
             continue;
         }
 
         if num_ops != 0 {
-            execute_ops(op_vec, possible_vals, num_ops - 1, final_val);
+            execute_ops(op_vec, possible_vals, num_ops - 1, final_val, puzzle_num);
         }
     }
 }
