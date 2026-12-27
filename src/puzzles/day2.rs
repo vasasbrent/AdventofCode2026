@@ -1,7 +1,6 @@
 use std::fs::File;
 use std::io::BufReader;
 use std::io::Lines;
-use std::usize::MAX;
 
 #[derive(Debug)]
 struct Pattern {
@@ -16,11 +15,6 @@ struct CharCount {
 }
 
 pub fn day2(puzzle_num: u8, input: Lines<BufReader<File>>, pattern: String) -> usize {
-    if puzzle_num < 1 || puzzle_num > 2 {
-        println!("Puzzle number {} unexpected", puzzle_num);
-        return 0;
-    }
-
     let pattern_len = &pattern.len();
     let mut pattern_tracker = Pattern { current_char: (pattern.chars().next().unwrap()), pattern: (pattern) };
     let mut v: Vec<CharCount> = vec![];
@@ -48,7 +42,7 @@ pub fn day2(puzzle_num: u8, input: Lines<BufReader<File>>, pattern: String) -> u
         }
 
         dbg!(&v);
-        while true {
+        loop {
             // find char most distant from current char which is present in vector and has an associated count
             let dist_char: char = find_most_distant_present_char(&v, &pattern_tracker);
 

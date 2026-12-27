@@ -5,6 +5,7 @@ use std::path::Path;
 use std::fs::File;
 use crate::puzzles::day1::day1;
 use crate::puzzles::day2::day2;
+use crate::puzzles::day3::day3;
 
 pub mod puzzles;
 
@@ -13,6 +14,11 @@ fn main() {
 
     let puzzle_day: u8 = args[1].parse::<u8>().unwrap(); // AoC Day
     let puzzle_num: u8 = args[2].parse::<u8>().unwrap(); // Puzzle within Day
+
+    if puzzle_num < 1 || puzzle_num > 2 {
+        println!("Unexpected Puzzle Number {}", puzzle_num);
+        return;
+    }
 
     let lines = read_lines(format!("input_day{puzzle_day}.txt"));
 
@@ -24,6 +30,7 @@ fn main() {
     match puzzle_day {
         1 => println!("Day 1 Puzzle Result: {}", day1(puzzle_num, lines.unwrap())),
         2 => println!("Day 2 Puzzle Result: {}", day2(puzzle_num, lines.unwrap(), String::from("roygbv"))),
+        3 => println!("Day 1 Puzzle Result: {}", day3(puzzle_num, lines.unwrap())),
         _ => println!("Unexpected Day {puzzle_day}"),
     }
 }

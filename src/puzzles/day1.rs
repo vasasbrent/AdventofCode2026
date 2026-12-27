@@ -10,10 +10,6 @@ struct NumCount {
 }
 
 pub fn day1(puzzle_num: u8, input: Lines<BufReader<File>>) -> usize {
-    if puzzle_num < 1 || puzzle_num > 2 {
-        return 0;
-    }
-
     let mut v: Vec<NumCount> = vec![];
 
     // Iterate over lines in the file
